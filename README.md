@@ -187,7 +187,7 @@ Exit codes: `0` success / all checks pass · `1` check found problems ·
 
 **Does it upload my logo anywhere?** No. `generate` runs fully offline.
 
-**Which source image works best?** A square PNG or SVG, 512×512 or larger.
+**Which source image works best?** A square PNG or JPEG, 512×512 or larger.
 
 **Why does `check` need the network?** It audits the live site, so it
 fetches the homepage and its declared icons — nothing else.
