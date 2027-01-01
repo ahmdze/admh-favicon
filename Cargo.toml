@@ -1,0 +1,29 @@
+[package]
+name = "admh-favicon"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "One image in, every favicon out — generate real multi-size favicons and audit a live site for the lying-200 icon. Offline, English + Arabic."
+repository = "https://github.com/ahmdze/admh-favicon"
+keywords = ["favicon", "ico", "icons", "cli", "arabic"]
+categories = ["command-line-utilities", "multimedia::images"]
+
+[lib]
+name = "admh_favicon"
+path = "src/lib.rs"
+
+[[bin]]
+name = "admh-favicon"
+path = "src/main.rs"
+
+[dependencies]
+# فكّ وترميز الصور (PNG وJPEG فقط) وتغيير مقاساتها.
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+# تسلسل مخرجات --json وملف manifest.
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
